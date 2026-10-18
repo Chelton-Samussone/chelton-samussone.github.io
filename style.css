@@ -275,6 +275,27 @@ section {
     overflow: hidden;
 }
 
+.portfolio-preview {
+    background: #1b1d1c;
+}
+
+.portfolio-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.project-link:focus-visible {
+    outline: 2px solid #25d366;
+    outline-offset: 5px;
+}
+
+.project-link:hover .portfolio-preview img {
+    transform: scale(1.03);
+}
+
 .placeholder {
     background: #c8c6bf;
 
