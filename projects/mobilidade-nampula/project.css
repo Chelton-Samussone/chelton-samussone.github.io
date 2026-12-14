@@ -1,0 +1,348 @@
+@charset "UTF-8";
+
+/* Case-study page. Builds on ../../style.css (header, footer, section headings). */
+
+/* Show only the active language: <html data-lang="pt|en"> and [data-l] on each text. */
+html[data-lang="pt"] [data-l="en"],
+html[data-lang="en"] [data-l="pt"] {
+    display: none !important;
+}
+
+.back-link {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.back-link:hover {
+    opacity: 0.5;
+}
+
+/* ---------- Hero ---------- */
+
+.case-hero {
+    padding: 160px 6vw 60px;
+}
+
+.case-kicker {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+.case-hero h1 {
+    max-width: 1100px;
+    margin: 40px 0 40px;
+
+    font-size: clamp(48px, 8vw, 130px);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+}
+
+.case-hero h1 small {
+    display: block;
+    margin-top: 14px;
+
+    font-size: 0.38em;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    opacity: 0.55;
+}
+
+.case-lead {
+    max-width: 680px;
+    font-size: 21px;
+}
+
+.case-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 24px 30px;
+
+    margin-top: 70px;
+    padding-top: 20px;
+    border-top: 1px solid #111;
+}
+
+.case-meta dt {
+    margin-bottom: 6px;
+
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+
+.case-meta dd {
+    font-size: 14px;
+}
+
+/* ---------- Sections ---------- */
+
+.case-section {
+    padding-top: 110px;
+    padding-bottom: 110px;
+}
+
+.case-section.dark {
+    background: #111;
+    color: #f4f3ef;
+}
+
+.case-section.dark .section-heading {
+    border-color: #f4f3ef;
+}
+
+.case-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    margin-bottom: 70px;
+}
+
+.case-statement {
+    font-size: clamp(28px, 3.4vw, 50px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+}
+
+.case-text p {
+    max-width: 560px;
+    font-size: 18px;
+}
+
+/* ---------- Figures ---------- */
+
+.case-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #e7e5df;
+}
+
+.case-figure figcaption {
+    margin-top: 12px;
+
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    opacity: 0.65;
+}
+
+.case-figure.wide {
+    padding: 0 6vw;
+}
+
+.case-section .case-figure.wide {
+    padding: 0;
+    margin-top: 70px;
+}
+
+.case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 30px;
+    align-items: start;
+    margin-top: 70px;
+}
+
+/* ---------- Numbers ---------- */
+
+.case-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid currentColor;
+}
+
+.case-stats.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.case-stats.four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+    padding: 22px 20px 24px 0;
+    border-bottom: 1px solid currentColor;
+}
+
+.stat strong {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: clamp(30px, 3.4vw, 48px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+
+.stat > span {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* ---------- Method steps ---------- */
+
+.case-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+
+    list-style: none;
+    counter-reset: step;
+}
+
+.case-steps li {
+    padding-top: 18px;
+    border-top: 1px solid #111;
+    counter-increment: step;
+}
+
+.case-steps li::before {
+    content: "0" counter(step);
+
+    display: block;
+    margin-bottom: 40px;
+
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.case-steps strong {
+    display: block;
+    margin-bottom: 10px;
+
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.case-steps p {
+    font-size: 15px;
+    opacity: 0.75;
+}
+
+/* ---------- Table ---------- */
+
+.case-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.case-table caption {
+    padding-bottom: 14px;
+
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.case-table th,
+.case-table td {
+    padding: 12px 8px 12px 0;
+    border-bottom: 1px solid rgba(244, 243, 239, 0.25);
+    text-align: left;
+}
+
+.case-table th {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.case-table td:nth-child(2),
+.case-table th:nth-child(2) {
+    text-align: right;
+    padding-right: 24px;
+}
+
+.los {
+    width: 44px;
+    text-align: center !important;
+}
+
+.los.f {
+    background: #c8322a;
+    color: #fff;
+}
+
+.case-note {
+    margin-top: 16px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.case-closing {
+    max-width: 820px;
+    margin-top: 70px;
+
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Footer links ---------- */
+
+.case-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 40px 6vw;
+    border-top: 1px solid #111;
+
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.case-next a:hover {
+    opacity: 0.5;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 900px) {
+    .case-steps,
+    .case-stats.four {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .case-hero {
+        padding-top: 120px;
+    }
+
+    .case-lead,
+    .case-text p {
+        font-size: 17px;
+    }
+
+    .case-columns,
+    .case-grid,
+    .case-steps,
+    .case-stats,
+    .case-stats.three,
+    .case-stats.four {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .case-stats {
+        gap: 0;
+    }
+
+    .case-columns {
+        margin-bottom: 50px;
+    }
+
+    .case-next {
+        flex-direction: column;
+    }
+}

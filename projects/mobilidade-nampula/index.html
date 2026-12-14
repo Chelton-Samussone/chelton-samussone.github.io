@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" data-lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobilidade na Comunidade — Muhala, Nampula · Chelton Samussone</title>
+    <meta name="description" content="Análise SIG da rede viária do bairro de Muhala (Nampula) e proposta de intervenção no corredor da Av. Eduardo Mondlane.">
+    <link rel="canonical" href="https://chelton-samussone.github.io/projects/mobilidade-nampula/">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="project.css">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QBJ40E3Q8X"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-QBJ40E3Q8X');
+    </script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="../../" class="logo">CHELTON SAMUSSONE</a>
+        <div class="header-actions">
+            <a href="../../#work" class="back-link">
+                <span data-l="pt">← Projectos</span><span data-l="en">← Work</span>
+            </a>
+            <button class="language-toggle" type="button">EN</button>
+        </div>
+    </header>
+
+    <main class="case">
+
+        <!-- HERO -->
+        <section class="case-hero">
+            <span class="case-kicker">
+                <span data-l="pt">SIG · ANÁLISE URBANA · PLANEAMENTO</span>
+                <span data-l="en">GIS · URBAN ANALYSIS · PLANNING</span>
+            </span>
+
+            <h1>
+                <span data-l="pt">Mobilidade na Comunidade</span>
+                <span data-l="en">Mobility in the Community</span>
+                <small>Muhala, Nampula</small>
+            </h1>
+
+            <p class="case-lead" data-l="pt">
+                Da rede viária de um bairro ao desenho de uma avenida: um estudo que usa o SIG
+                para escolher, de forma fundamentada, o corredor crítico de Muhala e propõe
+                devolver-lhe capacidade, drenagem e espaço para quem anda a pé.
+            </p>
+            <p class="case-lead" data-l="en">
+                From a neighbourhood's street network to the design of one avenue: a study that
+                uses GIS to select Muhala's critical corridor on explicit grounds, and proposes
+                to give it back capacity, drainage and space for people on foot.
+            </p>
+
+            <dl class="case-meta">
+                <div>
+                    <dt><span data-l="pt">Contexto</span><span data-l="en">Context</span></dt>
+                    <dd>
+                        <span data-l="pt">FAPF na Comunidade, 4.º ano · Universidade Lúrio</span>
+                        <span data-l="en">FAPF in the Community, 4th year · Lúrio University</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt><span data-l="pt">Ano</span><span data-l="en">Year</span></dt>
+                    <dd>2026</dd>
+                </div>
+                <div>
+                    <dt><span data-l="pt">Equipa</span><span data-l="en">Team</span></dt>
+                    <dd>Chelton Samussone Guambe, Izidine Cafuro, Sérgio Maricoa, Vivaldo Uarupa</dd>
+                </div>
+                <div>
+                    <dt><span data-l="pt">Orientação</span><span data-l="en">Supervisor</span></dt>
+                    <dd>Prof. Doutor Arqt. Celso Luís Fernando</dd>
+                </div>
+                <div>
+                    <dt><span data-l="pt">Ferramentas</span><span data-l="en">Tools</span></dt>
+                    <dd>
+                        <span data-l="pt">ArcGIS Pro (análise de redes), contagens de campo e vídeo</span>
+                        <span data-l="en">ArcGIS Pro (network analysis), field counts and video</span>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <figure class="case-figure wide">
+            <img src="img/criticidade.jpg" width="1800" height="1273" alt="Mapa da rede viária de Muhala por nível de criticidade, com a Av. Eduardo Mondlane destacada a vermelho" data-alt-en="Map of Muhala's street network by criticality level, with Av. Eduardo Mondlane highlighted in red">
+            <figcaption>
+                <span data-l="pt">Rede viária por nível de criticidade. A vermelho, a via mais crítica: a Av. Eduardo Mondlane.</span>
+                <span data-l="en">Street network by criticality level. In red, the most critical road: Av. Eduardo Mondlane.</span>
+            </figcaption>
+        </figure>
+
+        <!-- 01 PROBLEM -->
+        <section class="case-section">
+            <div class="section-heading">
+                <span>01</span>
+                <h2><span data-l="pt">O problema</span><span data-l="en">The problem</span></h2>
+            </div>
+            <div class="case-columns">
+                <p class="case-statement" data-l="pt">
+                    Estudar só uma rua dá profundidade, mas pode tratar como local um problema
+                    que vem da rede. Estudar só a rede dá visão de conjunto, mas raramente chega
+                    a um desenho concreto.
+                </p>
+                <p class="case-statement" data-l="en">
+                    Studying a single street gives depth, but can treat as local a problem that
+                    comes from the network. Studying only the network gives an overview, but rarely
+                    reaches a concrete design.
+                </p>
+                <div class="case-text">
+                    <p data-l="pt">
+                        O trabalho faz as duas coisas, por esta ordem. Primeiro diagnostica a rede
+                        de Muhala; depois usa esse diagnóstico para escolher, com critérios explícitos,
+                        a via a estudar em pormenor. A escolha deixa de ser arbitrária e passa a ser
+                        reprodutível.
+                    </p>
+                    <p data-l="en">
+                        The work does both, in that order. It first diagnoses Muhala's network, then
+                        uses that diagnosis to choose, on explicit criteria, the road to study in
+                        detail. The choice stops being arbitrary and becomes reproducible.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 STUDY AREA -->
+        <section class="case-section">
+            <div class="section-heading">
+                <span>02</span>
+                <h2><span data-l="pt">Área de estudo</span><span data-l="en">Study area</span></h2>
+            </div>
+
+            <div class="case-columns">
+                <div class="case-text">
+                    <p data-l="pt">
+                        Muhala é um bairro de Nampula em adensamento rápido, servido por uma rede
+                        onde convivem vias de várias escalas. O mapa de uso do solo, de 2017 a 2023,
+                        mostra uma ocupação já elevada no início e em consolidação acelerada desde 2020:
+                        mais pessoas a depender de uma rede com pouca margem para crescer.
+                    </p>
+                    <p data-l="en">
+                        Muhala is a fast-densifying neighbourhood of Nampula, served by a network
+                        mixing roads of several scales. Land-use maps from 2017 to 2023 show an
+                        occupation that was already high and has consolidated quickly since 2020:
+                        more people relying on a network with little room to grow.
+                    </p>
+                </div>
+                <div class="case-stats">
+                    <div class="stat">
+                        <strong>73% → 88%</strong>
+                        <span data-l="pt">área construída, 2017 → 2023</span>
+                        <span data-l="en">built-up area, 2017 → 2023</span>
+                    </div>
+                    <div class="stat">
+                        <strong>26% → 11%</strong>
+                        <span data-l="pt">pastagem no mesmo período</span>
+                        <span data-l="en">grassland over the same period</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-grid">
+                <figure class="case-figure">
+                    <img src="img/enquadramento.jpg" width="1800" height="1273" loading="lazy" alt="Enquadramento geográfico do bairro de Muhala a nível nacional, provincial e municipal" data-alt-en="Geographic setting of Muhala at national, provincial and municipal level">
+                    <figcaption>
+                        <span data-l="pt">Enquadramento geográfico.</span>
+                        <span data-l="en">Geographic setting.</span>
+                    </figcaption>
+                </figure>
+                <figure class="case-figure">
+                    <img src="img/uso-do-solo.jpg" width="1800" height="1273" loading="lazy" alt="Mapa de uso do solo da área de intervenção" data-alt-en="Land-use map of the study area">
+                    <figcaption>
+                        <span data-l="pt">Uso do solo.</span>
+                        <span data-l="en">Land use.</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 03 METHOD -->
+        <section class="case-section">
+            <div class="section-heading">
+                <span>03</span>
+                <h2><span data-l="pt">Método: da rede ao corredor</span><span data-l="en">Method: from network to corridor</span></h2>
+            </div>
+
+            <ol class="case-steps">
+                <li>
+                    <strong data-l="pt">Preparar a rede</strong>
+                    <strong data-l="en">Prepare the network</strong>
+                    <p data-l="pt">Vias classificadas em primárias, secundárias e terciárias; segmentos unidos e divididos para ligarem correctamente nas intersecções.</p>
+                    <p data-l="en">Roads classed as primary, secondary and tertiary; segments merged and split so they connect correctly at intersections.</p>
+                </li>
+                <li>
+                    <strong data-l="pt">Medir a rede</strong>
+                    <strong data-l="en">Measure the network</strong>
+                    <p data-l="pt">Densidade viária, conectividade, centralidade de intermediação e matriz origem-destino de tempos e distâncias entre 10 pólos de actividade.</p>
+                    <p data-l="en">Road density, connectivity, betweenness centrality and an origin-destination matrix of travel times and distances between 10 activity hubs.</p>
+                </li>
+                <li>
+                    <strong data-l="pt">Escolher o corredor</strong>
+                    <strong data-l="en">Choose the corridor</strong>
+                    <p data-l="pt">Vias candidatas comparadas em cinco critérios. A via certa é aquela onde a importância na rede e os problemas de circulação coincidem.</p>
+                    <p data-l="en">Candidate roads compared on five criteria. The right road is the one where importance in the network and traffic problems coincide.</p>
+                </li>
+                <li>
+                    <strong data-l="pt">Ir ao terreno</strong>
+                    <strong data-l="en">Go to the field</strong>
+                    <p data-l="pt">12 troços levantados e contagens classificadas de veículos e peões em 5 pontos, em três dias, completadas com vídeo de 24 horas.</p>
+                    <p data-l="en">12 segments surveyed and classified counts of vehicles and pedestrians at 5 points over three days, completed with 24-hour video.</p>
+                </li>
+            </ol>
+
+            <figure class="case-figure wide">
+                <img src="img/polos.jpg" width="1800" height="1273" loading="lazy" alt="Mapa dos principais pólos de atracção de viagens em Nampula" data-alt-en="Map of the main trip-attracting hubs in Nampula">
+                <figcaption>
+                    <span data-l="pt">Pólos de atracção de viagens usados na análise de acessibilidade.</span>
+                    <span data-l="en">Trip-attracting hubs used in the accessibility analysis.</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- 04 CORRIDOR -->
+        <section class="case-section dark">
+            <div class="section-heading">
+                <span>04</span>
+                <h2><span data-l="pt">O corredor da Av. Eduardo Mondlane</span><span data-l="en">The Av. Eduardo Mondlane corridor</span></h2>
+            </div>
+
+            <div class="case-columns">
+                <p class="case-statement" data-l="pt">
+                    A avenida perde metade da capacidade precisamente no troço que serve Muhala.
+                </p>
+                <p class="case-statement" data-l="en">
+                    The avenue loses half its capacity exactly where it serves Muhala.
+                </p>
+                <div class="case-text">
+                    <p data-l="pt">
+                        Ao longo de 4,4 km, a avenida liga o centro da cidade aos bairros periféricos.
+                        Até aos 4 Caminhos tem separador e duas vias por sentido; a partir daí reduz-se
+                        a uma faixa única de 7 m, com bermas em terra ocupadas por motociclos, chapas
+                        parados e venda informal. É também aí que acabam os passeios, as passadeiras
+                        e a drenagem.
+                    </p>
+                    <p data-l="en">
+                        Over 4.4 km, the avenue links the city centre to outlying neighbourhoods. Up to
+                        4 Caminhos it has a median and two lanes each way; from there it narrows to a
+                        single 7 m carriageway with dirt shoulders taken by motorbikes, stopped minibuses
+                        and street vending. That is also where sidewalks, crossings and drainage end.
+                    </p>
+                </div>
+            </div>
+
+            <div class="case-stats four">
+                <div class="stat">
+                    <strong>4 / 5</strong>
+                    <span data-l="pt">pontos em nível de serviço F na ponta da manhã</span>
+                    <span data-l="en">count points at level of service F in the morning peak</span>
+                </div>
+                <div class="stat">
+                    <strong>59,5%</strong>
+                    <span data-l="pt">da avenida sem passeio</span>
+                    <span data-l="en">of the avenue without a sidewalk</span>
+                </div>
+                <div class="stat">
+                    <strong>61,8%</strong>
+                    <span data-l="pt">do tráfego são motociclos</span>
+                    <span data-l="en">of traffic is motorbikes</span>
+                </div>
+                <div class="stat">
+                    <strong>1 497 m</strong>
+                    <span data-l="pt">sem qualquer drenagem</span>
+                    <span data-l="en">with no drainage at all</span>
+                </div>
+            </div>
+
+            <div class="case-grid">
+                <figure class="case-figure">
+                    <img src="img/4-caminhos.jpg" width="1401" height="1049" loading="lazy" alt="Fotografia da Av. Eduardo Mondlane nos 4 Caminhos, com peões a atravessar e bermas em terra" data-alt-en="Photo of Av. Eduardo Mondlane at 4 Caminhos, with pedestrians crossing and dirt shoulders">
+                    <figcaption>
+                        <span data-l="pt">4 Caminhos: fim do separador e da segunda via. Os peões atravessam em qualquer ponto.</span>
+                        <span data-l="en">4 Caminhos: the median and second lane end here. Pedestrians cross anywhere.</span>
+                    </figcaption>
+                </figure>
+
+                <div class="case-table-wrap">
+                    <table class="case-table">
+                        <caption>
+                            <span data-l="pt">Grau de saturação (v/c) na ponta da manhã</span>
+                            <span data-l="en">Volume-to-capacity ratio (v/c), morning peak</span>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th><span data-l="pt">Ponto</span><span data-l="en">Point</span></th>
+                                <th>v/c</th>
+                                <th><span data-l="pt">Nível</span><span data-l="en">LOS</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P1 Marisqueira</td><td>1,09</td><td class="los f">F</td></tr>
+                            <tr><td>P2 <span data-l="pt">Escola Secundária</span><span data-l="en">Secondary School</span></td><td>0,77</td><td class="los">D</td></tr>
+                            <tr><td>P3 <span data-l="pt">Mercado Belenenses</span><span data-l="en">Belenenses Market</span></td><td>1,05</td><td class="los f">F</td></tr>
+                            <tr><td>P4 4 Caminhos</td><td>1,20</td><td class="los f">F</td></tr>
+                            <tr><td>P5 <span data-l="pt">Terminal do Matador</span><span data-l="en">Matador Terminal</span></td><td>1,20</td><td class="los f">F</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="case-note" data-l="pt">Nos 4 Caminhos a saturação mantém-se nos três períodos contados (v/c até 1,23): é o estrangulamento do corredor.</p>
+                    <p class="case-note" data-l="en">At 4 Caminhos saturation persists in all three counted periods (v/c up to 1.23): it is the corridor's bottleneck.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 PROPOSAL -->
+        <section class="case-section">
+            <div class="section-heading">
+                <span>05</span>
+                <h2><span data-l="pt">Proposta</span><span data-l="en">Proposal</span></h2>
+            </div>
+
+            <div class="case-columns">
+                <p class="case-statement" data-l="pt">
+                    Dar continuidade ao perfil da avenida entre os 4 Caminhos e o Terminal do Matador.
+                </p>
+                <p class="case-statement" data-l="en">
+                    Continue the avenue's profile from 4 Caminhos to the Matador minibus terminal.
+                </p>
+                <div class="case-text">
+                    <p data-l="pt">
+                        Nos 1 092 m mais críticos, a avenida passa a ter o mesmo perfil do troço central,
+                        separador e duas vias por sentido, completado com o que hoje falta em todo o
+                        corredor: valas de drenagem cobertas, passeios contínuos, baías para chapas,
+                        travessias semaforizadas com refúgio e um acesso ao Terminal com entrada e
+                        saída próprias.
+                    </p>
+                    <p data-l="en">
+                        Along the most critical 1,092 m, the avenue takes on the profile of its central
+                        section, a median and two lanes each way, plus what is missing along the whole
+                        corridor today: covered drainage channels, continuous sidewalks, minibus bays,
+                        signalised crossings with refuges and a terminal access with separate entry
+                        and exit.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="case-figure wide">
+                <img src="img/perfil-proposto.jpg" width="1801" height="782" loading="lazy" alt="Perfil transversal proposto com 25 metros: passeios, valas cobertas, duas vias por sentido e separador central" data-alt-en="Proposed 25-metre cross-section: sidewalks, covered drains, two lanes each way and a central median">
+                <figcaption>
+                    <span data-l="pt">Perfil transversal tipo, 25 m: passeio 3,00 · vala 1,00 · 2 vias de 3,50 · separador 3,00 · 2 vias de 3,50 · vala 1,00 · passeio 3,00.</span>
+                    <span data-l="en">Typical cross-section, 25 m: sidewalk 3.00 · drain 1.00 · 2 lanes of 3.50 · median 3.00 · 2 lanes of 3.50 · drain 1.00 · sidewalk 3.00.</span>
+                </figcaption>
+            </figure>
+
+            <div class="case-grid">
+                <figure class="case-figure">
+                    <img src="img/proposta-mapa.jpg" width="1801" height="1274" loading="lazy" alt="Mapa da proposta de intervenção entre os 4 Caminhos e o Terminal do Matador" data-alt-en="Map of the proposed intervention between 4 Caminhos and the Matador terminal">
+                    <figcaption>
+                        <span data-l="pt">Área de intervenção.</span>
+                        <span data-l="en">Intervention area.</span>
+                    </figcaption>
+                </figure>
+                <figure class="case-figure">
+                    <img src="img/terminal-matador.jpg" width="1801" height="734" loading="lazy" alt="Planta esquemática do acesso ao Terminal do Matador com baías de paragem e travessia semaforizada" data-alt-en="Schematic plan of the Matador terminal access with bus bays and a signalised crossing">
+                    <figcaption>
+                        <span data-l="pt">Acesso ao Terminal do Matador: nenhuma manobra de chapa interrompe as vias de circulação.</span>
+                        <span data-l="en">Matador terminal access: no minibus manoeuvre blocks the through lanes.</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 06 RESULTS -->
+        <section class="case-section">
+            <div class="section-heading">
+                <span>06</span>
+                <h2><span data-l="pt">Efeito esperado</span><span data-l="en">Expected effect</span></h2>
+            </div>
+
+            <div class="case-stats three">
+                <div class="stat">
+                    <strong>1,20 → 0,94</strong>
+                    <span data-l="pt">v/c nos 4 Caminhos (F → E)</span>
+                    <span data-l="en">v/c at 4 Caminhos (F → E)</span>
+                </div>
+                <div class="stat">
+                    <strong>1,20 → 0,83</strong>
+                    <span data-l="pt">v/c no Terminal do Matador (F → D)</span>
+                    <span data-l="en">v/c at the Matador terminal (F → D)</span>
+                </div>
+                <div class="stat">
+                    <strong>3 <span data-l="pt">fases</span><span data-l="en">phases</span></strong>
+                    <span data-l="pt">mais medidas imediatas de baixo custo em toda a avenida</span>
+                    <span data-l="en">plus immediate low-cost measures along the whole avenue</span>
+                </div>
+            </div>
+
+            <p class="case-closing" data-l="pt">
+                Mais do que fluidez, o ganho principal é a segurança de quem percorre o corredor a pé:
+                os troços com mais peões e mais transporte colectivo eram, até aqui, os que tinham
+                menos passeios, menos travessias e menos drenagem.
+            </p>
+            <p class="case-closing" data-l="en">
+                Beyond traffic flow, the main gain is safety for people walking the corridor: the
+                segments with the most pedestrians and public transport were, until now, the ones
+                with the fewest sidewalks, crossings and drains.
+            </p>
+        </section>
+
+        <nav class="case-next">
+            <a href="../../#work">
+                <span data-l="pt">← Voltar aos projectos</span>
+                <span data-l="en">← Back to work</span>
+            </a>
+            <a href="../../#contact">
+                <span data-l="pt">Falar sobre este projecto ↗</span>
+                <span data-l="en">Talk about this project ↗</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <footer>
+        <span>© 2026 Chelton Samussone</span>
+        <span>
+            <span data-l="pt">Arquitetura · Espaço · Cidade · Design</span>
+            <span data-l="en">Architecture · Space · City · Design</span>
+        </span>
+    </footer>
+
+    <script>
+        // Same rule as the home page: browser language, falling back to Portuguese.
+        const toggle = document.querySelector('.language-toggle');
+
+        function setLanguage(language) {
+            const root = document.documentElement;
+            root.dataset.lang = language;
+            root.lang = language === 'pt' ? 'pt-MZ' : 'en';
+            toggle.textContent = language === 'pt' ? 'EN' : 'PT';
+            toggle.setAttribute('aria-label', language === 'pt' ? 'Switch language to English' : 'Mudar idioma para português');
+
+            document.querySelectorAll('img[data-alt-en]').forEach((image) => {
+                if (!image.dataset.altPt) {
+                    image.dataset.altPt = image.alt;
+                }
+                image.alt = language === 'pt' ? image.dataset.altPt : image.dataset.altEn;
+            });
+        }
+
+        const preferred = (navigator.languages.length ? navigator.languages : [navigator.language])
+            .map((item) => item.toLowerCase().split('-')[0])
+            .find((item) => item === 'pt' || item === 'en');
+
+        setLanguage(preferred || 'pt');
+        toggle.addEventListener('click', () => {
+            setLanguage(document.documentElement.dataset.lang === 'pt' ? 'en' : 'pt');
+        });
+    </script>
+
+</body>
+</html>
