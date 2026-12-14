@@ -2,6 +2,38 @@ const pdfjsVersion = '4.10.38';
 const pdfjsUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.min.mjs`;
 const pdfjsWorkerUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.mjs`;
 const pdfUrl = 'Portifolio_CAE.pdf';
+const watermarkText = 'CHELTON SAMUSSONE';
+
+// Desenha a marca d'água diretamente no canvas, por cima da página renderizada.
+function drawWatermark(context, width, height) {
+    const angle = -Math.atan2(height, width);
+    const diagonal = Math.hypot(width, height);
+
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.translate(width / 2, height / 2);
+    context.rotate(angle);
+
+    let fontSize = diagonal / 12;
+    context.font = `700 ${fontSize}px "Helvetica Neue", Arial, sans-serif`;
+    const textWidth = context.measureText(watermarkText).width;
+    if (textWidth > diagonal * 0.8) {
+        fontSize *= (diagonal * 0.8) / textWidth;
+        context.font = `700 ${fontSize}px "Helvetica Neue", Arial, sans-serif`;
+    }
+
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.lineJoin = 'round';
+    context.lineWidth = Math.max(1, fontSize / 18);
+    context.globalAlpha = 0.35;
+    context.strokeStyle = '#ffffff';
+    context.strokeText(watermarkText, 0, 0);
+    context.globalAlpha = 0.25;
+    context.fillStyle = '#3a3a3a';
+    context.fillText(watermarkText, 0, 0);
+    context.restore();
+}
 
 const translations = {
     pt: {
@@ -144,6 +176,7 @@ async function renderPage(state) {
         await state.renderTask.promise;
 
         if (state.active && generation === state.generation) {
+            drawWatermark(context, state.canvas.width, state.canvas.height);
             state.rendered = true;
             state.sheet.classList.add('is-rendered');
         }
