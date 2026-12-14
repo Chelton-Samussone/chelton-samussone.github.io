@@ -2,7 +2,7 @@ const pdfjsVersion = '4.10.38';
 const pdfjsUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.min.mjs`;
 const pdfjsWorkerUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.mjs`;
 const pdfUrl = 'Portifolio_CAE.pdf';
-const watermarkText = 'Não pagou ainda.';
+const watermarkText = 'Não pagou ainda :)';
 
 // Desenha a marca d'água diretamente no canvas, por cima da página renderizada.
 function drawWatermark(context, width, height) {
