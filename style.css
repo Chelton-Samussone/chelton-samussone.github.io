@@ -12,6 +12,8 @@
 
 html {
     scroll-behavior: smooth;
+    /* Keep section headings clear of the fixed header when jumping to an anchor */
+    scroll-padding-top: 70px;
 }
 
 body {
@@ -125,6 +127,42 @@ section {
     opacity: 0.5;
 }
 
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Only shown on small screens, where the nav becomes a drop-down */
+.menu-toggle {
+    display: none;
+    width: 36px;
+    height: 31px;
+    padding: 0 8px;
+    border: 1px solid #111;
+    background: transparent;
+    cursor: pointer;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 1px;
+    background: #111;
+    transition: transform 0.25s ease;
+}
+
+.site-header.menu-open .menu-toggle span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.site-header.menu-open .menu-toggle span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
 
 /* =========================================
    HERO
@@ -226,6 +264,36 @@ section {
     top: 35px;
 
     font-size: 25px;
+}
+
+/* Areas and explorations without their own page yet */
+.soon {
+    padding: 5px 9px;
+    border: 1px solid currentColor;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.6;
+}
+
+.area-card .soon {
+    position: absolute;
+    right: 35px;
+    top: 35px;
+}
+
+.area-card.is-soon:hover {
+    background: transparent;
+}
+
+.exploration.is-soon {
+    gap: 20px;
+}
+
+.exploration.is-soon:hover {
+    padding-left: 0;
+    padding-right: 0;
 }
 
 
@@ -445,7 +513,32 @@ footer {
     }
 
     .site-header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
         display: none;
+        flex-direction: column;
+        gap: 0;
+
+        padding: 0 6vw 10px;
+        background: rgba(244, 243, 239, 0.97);
+        border-bottom: 1px solid #111;
+    }
+
+    .site-header.menu-open nav {
+        display: flex;
+    }
+
+    .site-header nav a {
+        padding: 16px 0;
+        border-top: 1px solid rgba(17, 17, 17, 0.15);
+        font-size: 13px;
+    }
+
+    .menu-toggle {
+        display: flex;
     }
 
     .hero {
@@ -453,7 +546,8 @@ footer {
     }
 
     .hero h1 {
-        font-size: 18vw;
+        /* 18vw made "understanding" wider than a phone screen and pushed the page sideways */
+        font-size: 14vw;
     }
 
     .areas-grid {

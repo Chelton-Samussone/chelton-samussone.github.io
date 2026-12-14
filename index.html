@@ -9,6 +9,10 @@
     <meta name="description" content="Chelton Samussone — Architecture, spatial analysis, urban planning and graphic design." data-i18n="pageDescription">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-QBJ40E3Q8X"></script>
     <script>
@@ -26,13 +30,19 @@
     <header class="site-header">
         <a href="#" class="logo">CHELTON SAMUSSONE</a>
 
-        <nav>
+        <nav id="site-nav">
             <a href="#work" data-i18n="navWork">Work</a>
             <a href="#about" data-i18n="navAbout">About</a>
             <a href="#explorations" data-i18n="navExplorations">Explorations</a>
             <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
-        <button class="language-toggle" type="button" aria-label="Mudar idioma para português">PT</button>
+        <div class="header-actions">
+            <button class="language-toggle" type="button" aria-label="Mudar idioma para português">PT</button>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
 
 
@@ -78,25 +88,25 @@
                     <span class="arrow">↗</span>
                 </a>
 
-                <a href="gis/" class="area-card">
+                <div class="area-card is-soon">
                     <span class="number">02</span>
                     <h3 data-i18n="areaGisTitle">GIS / Spatial Analysis</h3>
                     <p data-i18n="areaGisDescription">
                         Geographic information, territorial analysis,
                         mapping and spatial systems.
                     </p>
-                    <span class="arrow">↗</span>
-                </a>
+                    <span class="soon" data-i18n="comingSoon">Coming soon</span>
+                </div>
 
-                <a href="urban-planning/" class="area-card">
+                <div class="area-card is-soon">
                     <span class="number">03</span>
                     <h3 data-i18n="areaPlanningTitle">Urban Planning</h3>
                     <p data-i18n="areaPlanningDescription">
                         Understanding cities through territory,
                         mobility, land use and urban systems.
                     </p>
-                    <span class="arrow">↗</span>
-                </a>
+                    <span class="soon" data-i18n="comingSoon">Coming soon</span>
+                </div>
 
                 <a href="design/" class="area-card">
                     <span class="number">04</span>
@@ -257,29 +267,29 @@
 
             <div class="exploration-list">
 
-                <a href="projects/world-as-a-system/" class="exploration">
+                <div class="exploration is-soon">
                     <div>
                         <span data-i18n="explorationWorldCategory">GAME DEVELOPMENT · URBAN STUDIES</span>
                         <h3>World as a System</h3>
                     </div>
-                    <span>↗</span>
-                </a>
+                    <span class="soon" data-i18n="comingSoon">Coming soon</span>
+                </div>
 
-                <a href="projects/spatial-storytelling/" class="exploration">
+                <div class="exploration is-soon">
                     <div>
                         <span data-i18n="explorationStoryCategory">CINEMA · INTERIOR · ATMOSPHERE</span>
                         <h3>Spatial Storytelling</h3>
                     </div>
-                    <span>↗</span>
-                </a>
+                    <span class="soon" data-i18n="comingSoon">Coming soon</span>
+                </div>
 
-                <a href="projects/architecture-in-motion/" class="exploration">
+                <div class="exploration is-soon">
                     <div>
                         <span data-i18n="explorationMotionCategory">MOTION DESIGN · ARCHITECTURE</span>
                         <h3>Architecture in Motion</h3>
                     </div>
-                    <span>↗</span>
-                </a>
+                    <span class="soon" data-i18n="comingSoon">Coming soon</span>
+                </div>
 
             </div>
 

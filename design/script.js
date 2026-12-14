@@ -1,7 +1,9 @@
 const pdfjsVersion = '4.10.38';
 const pdfjsUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.min.mjs`;
 const pdfjsWorkerUrl = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsVersion}/pdf.worker.min.mjs`;
-const pdfUrl = 'Portifolio_2026_Chelton_Samussone_Guambe_%5BDesign%5D.pdf';
+// Each page names its own PDF in <div id="book" data-pdf="...">, so architecture/ can reuse this viewer.
+const pdfUrl = document.querySelector('#book').dataset.pdf
+    || 'Portifolio_2026_Chelton_Samussone_Guambe_%5BDesign%5D.pdf';
 
 const translations = {
     pt: {

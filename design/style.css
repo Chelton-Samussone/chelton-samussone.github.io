@@ -228,14 +228,22 @@ body:not(.reader-open) .reader {
     box-shadow: 0 16px 34px rgba(27, 25, 19, 0.16);
 }
 
-.sheet-content canvas {
+.sheet-content canvas,
+.sheet-content img {
     display: block;
     width: 100%;
     height: 100%;
 }
 
+.sheet-content img {
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
 .reader-error {
-    position: absolute;
+    position: fixed;
+    z-index: 20;
     right: 0;
     bottom: 0;
     left: 0;

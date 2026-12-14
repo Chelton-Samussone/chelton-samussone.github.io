@@ -44,6 +44,9 @@ const translations = {
         explorationWorldCategory: 'GAME DEVELOPMENT · URBAN STUDIES',
         explorationStoryCategory: 'CINEMA · INTERIOR · ATMOSPHERE',
         explorationMotionCategory: 'MOTION DESIGN · ARCHITECTURE',
+        comingSoon: 'Coming soon',
+        menuOpen: 'Open menu',
+        menuClose: 'Close menu',
         contactTitle: 'Contact',
         contactHeading: "Let's build something meaningful.",
         footerTagline: 'Architecture · Space · City · Design'
@@ -93,11 +96,47 @@ const translations = {
         explorationWorldCategory: 'DESENVOLVIMENTO DE JOGOS · ESTUDOS URBANOS',
         explorationStoryCategory: 'CINEMA · INTERIOR · ATMOSFERA',
         explorationMotionCategory: 'DESIGN DE MOVIMENTO · ARQUITETURA',
+        comingSoon: 'Em breve',
+        menuOpen: 'Abrir menu',
+        menuClose: 'Fechar menu',
         contactTitle: 'Contacto',
         contactHeading: 'Vamos criar algo com significado.',
         footerTagline: 'Arquitetura · Espaço · Cidade · Design'
     }
 };
+
+const siteHeader = document.querySelector('.site-header');
+const menuToggle = document.querySelector('.menu-toggle');
+
+function currentTranslations() {
+    return translations[document.documentElement.lang.startsWith('pt') ? 'pt' : 'en'];
+}
+
+function updateMenuLabel(strings) {
+    const isOpen = siteHeader.classList.contains('menu-open');
+    menuToggle.setAttribute('aria-label', isOpen ? strings.menuClose : strings.menuOpen);
+}
+
+function setMenuOpen(isOpen) {
+    siteHeader.classList.toggle('menu-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    updateMenuLabel(currentTranslations());
+}
+
+menuToggle.addEventListener('click', () => {
+    setMenuOpen(!siteHeader.classList.contains('menu-open'));
+});
+
+document.querySelectorAll('#site-nav a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && siteHeader.classList.contains('menu-open')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+    }
+});
 
 function setLanguage(language) {
     const pageTranslations = translations[language];
@@ -109,10 +148,14 @@ function setLanguage(language) {
 
         if (element instanceof HTMLMetaElement) {
             element.content = translation;
+        } else if (element instanceof HTMLImageElement) {
+            element.alt = translation;
         } else {
             element.textContent = translation;
         }
     });
+
+    updateMenuLabel(pageTranslations);
 
     const languageToggle = document.querySelector('.language-toggle');
     const nextLanguage = language === 'pt' ? 'en' : 'pt';
