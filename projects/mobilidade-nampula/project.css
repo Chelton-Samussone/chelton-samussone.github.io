@@ -100,6 +100,11 @@ html[data-lang="en"] [data-l="pt"] {
     margin-bottom: 70px;
 }
 
+/* No extra gap when the text block is the last thing in its section */
+.case-columns:last-child {
+    margin-bottom: 0;
+}
+
 .case-statement {
     font-size: clamp(28px, 3.4vw, 50px);
     line-height: 1.02;
